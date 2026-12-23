@@ -18,6 +18,7 @@
           requests:
             storage: 1Gi
   delegate_to: localhost
+  become: false
 
 - name: Create PersistentVolumeClaim for Keycloak providers
   kubernetes.core.k8s:
@@ -39,3 +40,4 @@
           requests:
             storage: 1Gi
   delegate_to: localhost
+  become: false

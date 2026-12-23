@@ -18,6 +18,7 @@
           requests:
             storage: 10Gi
   delegate_to: localhost
+  become: false
 
 - name: Create PostgreSQL StatefulSet
   kubernetes.core.k8s:
@@ -62,6 +63,7 @@
                 persistentVolumeClaim:
                   claimName: keycloak-postgresql-pvc
   delegate_to: localhost
+  become: false
 
 - name: Create PostgreSQL Service
   kubernetes.core.k8s:
@@ -83,3 +85,4 @@
           - port: 5432
             targetPort: 5432
   delegate_to: localhost
+  become: false

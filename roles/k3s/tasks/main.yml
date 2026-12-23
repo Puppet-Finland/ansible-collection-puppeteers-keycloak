@@ -72,6 +72,7 @@
         targetNamespaces:
           - "{{ ns }}"
   delegate_to: localhost
+  become: false
 
 - name: Create Keycloak Subscription
   kubernetes.core.k8s:
@@ -93,6 +94,7 @@
         sourceNamespace: olm
         installPlanApproval: Manual
   delegate_to: localhost
+  become: false
 
 - name: Create Keycloak database credentials
   kubernetes.core.k8s:
@@ -111,6 +113,7 @@
         namespace: "{{ ns }}"
       type: Opaque
   delegate_to: localhost
+  become: false
 
 - name: Set up postgresql
   ansible.builtin.import_tasks:
@@ -130,6 +133,7 @@
     host: "{{ host }}"
     template: keycloak.yaml.j2
   delegate_to: localhost
+  become: false
 
 - name: Create Keycloak admin IP allowlist middleware
   kubernetes.core.k8s:
@@ -139,6 +143,7 @@
     host: "{{ host }}"
     template: middleware.yaml.j2
   delegate_to: localhost
+  become: false
 
 - name: Create Keycloak IngressRoute
   kubernetes.core.k8s:
@@ -148,6 +153,7 @@
     host: "{{ host }}"
     template: ingressroute.yaml.j2
   delegate_to: localhost
+  become: false
 
 - name: Customize externalTrafficPolicy to allow IP whitelisting to work
   ansible.builtin.template:
